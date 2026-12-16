@@ -32,7 +32,7 @@ header('Cache-Control: no-store');
     <link rel="author" href="https://alexanderchristiaanjacob.com/" title="Alexander Christiaan Jacob">
     <link rel="canonical" href="https://superpositionday.com/">
     <link rel="help" href="https://github.com/acjbizar/superpositionday.com">
-    <link rel="manifest" href="https://superpositionday.com/manifest.json">
+    <link rel="manifest" href="https://superpositionday.com/manifest.webmanifest">
     <style>
         *{border:0;box-sizing:border-box;font-family:inherit;font-size:1em;font-weight:inherit;margin:0;padding:0;position:relative;text-decoration:none}
 
