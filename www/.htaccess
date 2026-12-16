@@ -1,6 +1,5 @@
 
-AddDefaultCharSet On
-AddDefaultCharSet UTF-8
+AddDefaultCharset UTF-8
 
 Options -Indexes +MultiViews
 
@@ -13,11 +12,14 @@ Options -Indexes +MultiViews
   Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
   Header set X-UA-Compatible "IE=Edge"
   # Expires after 1 month
-  <filesMatch ".(gif|png|jpg|jpeg|ico|pdf|txt)$">
+  <FilesMatch "\.(gif|png|jpg|jpeg|ico|pdf|txt)$">
     Header set Cache-Control "max-age=2592000"
-  </filesMatch>
+  </FilesMatch>
   # Expires after 1 day
-  <filesMatch ".(atom|css|html|js|php)$">
+  <FilesMatch "\.(atom|css|html|js)$">
     Header set Cache-Control "max-age=86400"
-  </filesMatch>
+  </FilesMatch>
+  <Files "index.php">
+    Header set Cache-Control "no-store"
+  </Files>
 </IfModule>

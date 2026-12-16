@@ -1,19 +1,23 @@
+<?php
+// Use one date snapshot for both the machine-readable and displayed dates.
+$today = new DateTimeImmutable('now');
+header('Cache-Control: no-store');
+?>
 <!DOCTYPE html>
 <html class="myriad" dir="ltr" lang="en">
 <head>
     <meta charset="utf-8">
     <link rel="dns-prefetch" href="//use.typekit.net">
-    <link rel="dns-prefetch" href="//www.google-analytics.com">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content=Superposition>
-    <meta name="application-name" content=Superposition>
+    <meta name="apple-mobile-web-app-title" content="Superposition">
+    <meta name="application-name" content="Superposition">
     <meta name="description" content="Today is ([in]ternational) Superposition Day, but also not (and everything in between, whatever that means). Science!">
     <meta name="theme-color" content="#ff0000">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@superpositional">
     <meta name="twitter:creator" content="@ACJ">
-    <meta name="viewport" content="initial-scale=1.0,shrink-to-fit=no,width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="fb:admins" content="509248955">
     <meta property="og:description" content="Today is ([in]ternational) Superposition Day, but also not (and everything in between, whatever that means). Science!">
     <meta property="og:image" content="https://superpositionday.com/apple-touch-icon-precomposed.png">
@@ -30,7 +34,7 @@
     <link rel="help" href="https://github.com/acjbizar/superpositionday.com">
     <link rel="manifest" href="https://superpositionday.com/manifest.json">
     <style>
-        *{border:0;box-sizing:border-box;font-family:inherit;font-size:1em;font-weight:inherit;margin:0;outline:0;padding:0;position:relative;text-decoration:none}
+        *{border:0;box-sizing:border-box;font-family:inherit;font-size:1em;font-weight:inherit;margin:0;padding:0;position:relative;text-decoration:none}
 
         body{color:#2269ca;height:100%}
         html{font:normal 100%/1.5 sans-serif,serif;height:100%;text-rendering:optimizeLegibility}
@@ -45,38 +49,19 @@
         .q{font-size:2em;line-height:1.5}
         .qed{bottom:1em;position:fixed;right:1.5em}
         .qed a{color:rgba(2,251,2,.5)}
+        .qed a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
         /*.qm{display:inline-block}*/
         .science{left:13.5em;position:absolute;top:27em}
         .whatever{left:37.5em;position:absolute;top:19.5em}
         .yes{font-size:12em;line-height:1}
 
 
-        @-moz-keyframes quanta {
-            0%,45%   { background-color: #fff; }
-            55%,100% { background-color: #000; }
-        }
-        @-ms-keyframes quanta {
-            0%,45%   { background-color: #fff; }
-            55%,100% { background-color: #000; }
-        }
-        @-o-keyframes quanta {
-            0%,45%   { background-color: #fff; }
-            55%,100% { background-color: #000; }
-        }
-        @-webkit-keyframes quanta {
-            0%,45%   { background-color: #fff; }
-            55%,100% { background-color: #000; }
-        }
         @keyframes quanta {
             0%,45%   { background-color: #fff; }
             55%,100% { background-color: #000; }
         }
 
         html{
-            -moz-animation: quanta 4s infinite alternate;
-            -ms-animation: quanta 4s infinite alternate;
-            -o-animation: quanta 4s infinite alternate;
-            -webkit-animation: quanta 4s infinite alternate;
             animation: quanta 4s infinite alternate;
         }
 
@@ -84,26 +69,21 @@
 
         body {
             font-size: calc(1vh + 1vw);
+            font-size: min(calc(1vh + 1vw), 2.0833333333vw);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html{animation:none;background-color:#fff}
         }
 
     </style>
     <script src="https://use.typekit.net/kci1tgm.js"></script>
     <script>try{Typekit.load({ async: true });}catch(e){}</script>
-    <script>
-        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-        ga('create', 'UA-6227584-59', 'auto');
-        ga('send', 'pageview');
-
-    </script>
 </head>
 <body id="top">
 <main id="content">
     <div>
-        <div class="memoriam q">Is Today, <time class=myriad datetime=<?php echo date('Y-m-d'); ?>><?php echo strftime('%B ') , idate('d') , date(', Y'); ?></time></div>
+        <div class="memoriam q">Is Today, <time class="myriad" datetime="<?php echo $today->format('Y-m-d'); ?>"><?php echo $today->format('F j, Y'); ?></time></div>
         <h1 class="myriad n">Superposition Day<span class="qm wobble">?</span></h1>
     </div>
     <div class="memoriam yes">Yes!</div>
