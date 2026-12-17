@@ -3,6 +3,10 @@ AddDefaultCharset UTF-8
 
 Options -Indexes +MultiViews
 
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
 <IfModule mod_expires.c>
   ExpiresActive On
 </IfModule>
